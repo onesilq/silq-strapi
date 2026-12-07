@@ -62,15 +62,13 @@ Every article, workflow, FAQ, category, and team has an **audience**:
 - **Icon** — one of: `home`, `quotes`, `project`, `ship`, `help`, `book`. The app maps these to existing Silq icons; do not invent new keys without engineering.
 - Attach articles and workflows to a category so they appear under that bucket.
 
+## Version history
+
+On a Rewind-enabled deployment, Super Admins can open a collection entry or single type in Content Manager and use the **History** panel. Use **What changed** to compare versions and preview a restore before confirming it. For types with Draft & Publish, a restore edits the draft. For types that go live on save, a restore edits live content immediately. [Staging setup](staging-rewind.md)
+
+Rewind captures editor saves and supported REST and MCP writes after it is enabled. Snapshots are asynchronous and store Media Library references. Keep the original assets available and retain private before/after evidence for the Codex experiment. Use `?status=draft` for draft-only REST updates on types with Draft & Publish.
+
 ## Articles
-
-### Version history in the Codex pilot
-
-Rewind is off by default. To run the trial, install dependencies with `yarn install --frozen-lockfile` in an isolated copy with its own database and uploads. Set `CODEX_REWIND_ENABLED=true` before running `yarn develop`. For a production-mode trial, set it for both `yarn build` and `yarn start`.
-
-Open an Article in Content Manager to find the Rewind history panel. The panel lists snapshots from editor saves and configured REST and MCP writes. Use **What changed** to compare versions, and preview a restore before confirming it. A restore updates the draft. The published Article keeps its current content until you publish the restored draft.
-
-Use `?status=draft` on REST updates during the trial. Rewind starts recording after it is enabled and captures changes asynchronously. A snapshot stores Media Library references. Keep the original Media Library assets available and retain private before/after evidence for the experiment.
 
 ### Fields that matter
 

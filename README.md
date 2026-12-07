@@ -5,6 +5,7 @@ Strapi CMS for Silq (Codex handbook, product tours, and related content), plus D
 ## Docs
 
 - **[Codex for PMs and designers](docs/README.md)** — how to author handbook content in the admin
+- **[Deploy Rewind to staging](docs/staging-rewind.md)** — manually update the existing deployment after merge
 - **[AGENTS.md](AGENTS.md)** — conventions for AI coding agents working in this repo
 
 ## Purpose (deploy)
@@ -45,7 +46,7 @@ This repository also **builds a Docker image of Strapi and publishes it to ECR o
 
 ### GitHub Actions
 
-The repository includes a GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) that automatically builds and pushes Docker images to ECR when code is pushed to the main/master branch.
+The GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) builds both image variants for pull requests. On `main` or `master`, it publishes the standard image under the commit SHA and `latest`, and the Rewind-enabled image under `<commit-sha>-rewind`.
 
 **Required GitHub Secrets:**
 - `AWS_ACCESS_KEY_ID`
@@ -60,7 +61,7 @@ The repository includes a GitHub Actions workflow (`.github/workflows/ecr-deploy
 
 ## Docker Image Features
 
-- Based on Node.js 18 Alpine
+- Based on Node.js 22 Alpine
 - Non-root user for security
 - Health check endpoint
 - Production optimizations
