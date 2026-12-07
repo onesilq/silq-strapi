@@ -64,6 +64,14 @@ Every article, workflow, FAQ, category, and team has an **audience**:
 
 ## Articles
 
+### Version history in the Codex pilot
+
+Rewind is off by default. To run the trial, install dependencies with `yarn install --frozen-lockfile` in an isolated copy with its own database and uploads. Set `CODEX_REWIND_ENABLED=true` before running `yarn develop`. For a production-mode trial, set it for both `yarn build` and `yarn start`.
+
+Open an Article in Content Manager to find the Rewind history panel. The panel lists snapshots from editor saves and configured REST and MCP writes. Use **What changed** to compare versions, and preview a restore before confirming it. A restore updates the draft. The published Article keeps its current content until you publish the restored draft.
+
+Use `?status=draft` on REST updates during the trial. Rewind starts recording after it is enabled and captures changes asynchronously. A snapshot stores Media Library references. Keep the original Media Library assets available and retain private before/after evidence for the experiment.
+
 ### Fields that matter
 
 - **Title / slug** — slug becomes the deep link (`?codex=article/<slug>`).
