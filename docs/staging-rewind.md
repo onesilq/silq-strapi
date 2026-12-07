@@ -16,10 +16,17 @@ The install adds the Rewind dependency. The build includes the History panel, an
 
 ## Seed history for existing entries
 
-After building the merged code, take a database backup. Use the same database settings as PM2 and stop the staging process before running the backfill command, since it runs Strapi startup checks. The default dry run reports how many baselines it would create.
+After building the merged code, stop the staging process and take a database backup before running the backfill command.
 
 ```sh
 pm2 stop silq-strapi
+```
+
+For SQLite, copy `.tmp/data.db` into the checkout's `.backup/` directory after a clean shutdown. Use the path configured by `DATABASE_FILENAME` if it differs, and give the copy a dated filename. If a `-wal` or `-journal` file is still present beside the database, use SQLite's `.backup` command to create a consistent copy. Git ignores the backup files in `.backup/`.
+
+Use the same database settings as PM2 for the dry run, which reports how many baselines it would create.
+
+```sh
 yarn rewind:baseline
 ```
 

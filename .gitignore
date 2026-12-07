@@ -66,6 +66,8 @@ $RECYCLE.BIN/
 ############################
 
 .tmp
+/.backup/*
+!/.backup/.gitkeep
 *.log
 *.sql
 *.sqlite
