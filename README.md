@@ -46,7 +46,7 @@ This repository also **builds a Docker image of Strapi and publishes it to ECR o
 
 ### GitHub Actions
 
-The GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) builds both image variants for pull requests. On `main` or `master`, it publishes the standard image under the commit SHA and `latest`, and the Rewind-enabled image under `<commit-sha>-rewind`.
+The GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) builds and smoke-tests the image on pull requests. On `main` or `master`, it publishes that image under the commit SHA and `latest`. Rewind is enabled in the image by default.
 
 **Required GitHub Secrets:**
 - `AWS_ACCESS_KEY_ID`

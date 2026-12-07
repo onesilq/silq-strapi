@@ -1,6 +1,6 @@
 export default ({ env }) => ({
   rewind: {
-    enabled: env.bool('REWIND_ENABLED', false),
+    enabled: env.bool('REWIND_ENABLED', true),
     config: {
       trackApiWrites: true,
     },

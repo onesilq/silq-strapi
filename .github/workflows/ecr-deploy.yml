@@ -14,26 +14,15 @@ env:
 jobs:
     build-and-push:
         runs-on: ubuntu-latest
-        strategy:
-            matrix:
-                include:
-                    - rewind_enabled: "false"
-                      image_suffix: ""
-                    - rewind_enabled: "true"
-                      image_suffix: "-rewind"
         env:
-            IMAGE_TAG: ${{ github.sha }}${{ matrix.image_suffix }}
-            REWIND_ENABLED: ${{ matrix.rewind_enabled }}
+            IMAGE_TAG: ${{ github.sha }}
 
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
 
             - name: Build the image
-              run: |
-                  docker build \
-                    --build-arg "REWIND_ENABLED=$REWIND_ENABLED" \
-                    -t "$ECR_REPOSITORY:$IMAGE_TAG" .
+              run: docker build -t "$ECR_REPOSITORY:$IMAGE_TAG" .
 
             - name: Smoke-test the image
               run: |
@@ -44,7 +33,9 @@ jobs:
                   for attempt in {1..45}; do
                     status=$(docker inspect --format '{{.State.Status}}:{{.State.Health.Status}}' "$container")
                     case "$status" in
-                      running:healthy) exit 0 ;;
+                      running:healthy)
+                        docker exec "$container" node -e "require('http').get('http://127.0.0.1:1337/rewind/versions', (res) => { process.exit(res.statusCode === 401 ? 0 : 1) })" && exit 0
+                        break ;;
                       exited:*|dead:*|running:unhealthy) break ;;
                     esac
                     sleep 1
@@ -74,9 +65,7 @@ jobs:
                   docker tag "$ECR_REPOSITORY:$IMAGE_TAG" "$IMAGE_URI"
                   docker push "$IMAGE_URI"
 
-                  if [ "$REWIND_ENABLED" = false ]; then
-                    docker tag "$IMAGE_URI" "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
-                    docker push "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
-                  fi
+                  docker tag "$IMAGE_URI" "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+                  docker push "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
 
                   echo "Image URI: $IMAGE_URI"
