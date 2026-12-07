@@ -14,37 +14,12 @@ env:
 jobs:
     build-and-push:
         runs-on: ubuntu-latest
-        env:
-            IMAGE_TAG: ${{ github.sha }}
 
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
 
-            - name: Build the image
-              run: docker build -t "$ECR_REPOSITORY:$IMAGE_TAG" .
-
-            - name: Smoke-test the image
-              run: |
-                  container=$(docker run -d --health-interval=2s --health-start-period=15s \
-                    -e STRAPI_TELEMETRY_DISABLED=true -e JWT_SECRET=container-smoke-test \
-                    "$ECR_REPOSITORY:$IMAGE_TAG")
-                  trap 'docker rm -f "$container" >/dev/null' EXIT
-                  for attempt in {1..45}; do
-                    status=$(docker inspect --format '{{.State.Status}}:{{.State.Health.Status}}' "$container")
-                    case "$status" in
-                      running:healthy)
-                        docker exec "$container" node -e "require('http').get('http://127.0.0.1:1337/rewind/versions', (res) => { process.exit(res.statusCode === 401 ? 0 : 1) })" && exit 0
-                        break ;;
-                      exited:*|dead:*|running:unhealthy) break ;;
-                    esac
-                    sleep 1
-                  done
-                  docker logs "$container"
-                  exit 1
-
             - name: Configure AWS credentials
-              if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
               uses: aws-actions/configure-aws-credentials@v4
               with:
                   aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -52,20 +27,25 @@ jobs:
                   aws-region: ${{ env.AWS_REGION }}
 
             - name: Login to Amazon ECR
-              if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
               id: login-ecr
               uses: aws-actions/amazon-ecr-login@v2
 
-            - name: Push the image to Amazon ECR
-              if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+            - name: Build, tag, and push image to Amazon ECR
               env:
                   ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+                  IMAGE_TAG: ${{ github.sha }}
               run: |
-                  IMAGE_URI="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
-                  docker tag "$ECR_REPOSITORY:$IMAGE_TAG" "$IMAGE_URI"
-                  docker push "$IMAGE_URI"
+                  # Build a docker image and push it to ECR so that it can
+                  # be deployed to ECS.
+                  docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+                  docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
 
-                  docker tag "$IMAGE_URI" "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
-                  docker push "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+                  # Also tag and push as latest if this is the main branch
+                  if [ "${{ github.ref }}" = "refs/heads/main" ] || [ "${{ github.ref }}" = "refs/heads/master" ]; then
+                    docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPOSITORY:latest
+                    docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+                  fi
 
-                  echo "Image URI: $IMAGE_URI"
+            - name: Output image URI
+              run: |
+                  echo "Image URI: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}"

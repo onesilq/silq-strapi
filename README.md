@@ -46,7 +46,7 @@ This repository also **builds a Docker image of Strapi and publishes it to ECR o
 
 ### GitHub Actions
 
-The GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) builds and smoke-tests the image on pull requests. On `main` or `master`, it publishes that image under the commit SHA and `latest`. Rewind is enabled in the image by default.
+The repository includes a GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) that automatically builds and pushes Docker images to ECR when code is pushed to the main/master branch.
 
 **Required GitHub Secrets:**
 - `AWS_ACCESS_KEY_ID`
@@ -61,7 +61,7 @@ The GitHub Actions workflow (`.github/workflows/ecr-deploy.yml`) builds and smok
 
 ## Docker Image Features
 
-- Based on Node.js 22 Alpine
+- Based on Node.js 18 Alpine
 - Non-root user for security
 - Health check endpoint
 - Production optimizations

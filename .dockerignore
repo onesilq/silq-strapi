@@ -3,16 +3,8 @@ node_modules
 
 # Environment files
 .env
-.env.*
-.local-admin-password
-.staging-admin-jwt
-scripts/.*
-
-# Runtime data and local admin state
-.tmp
-.strapi
-public/uploads/*
-!public/uploads/.gitkeep
+.env.local
+.env.production
 
 # Git
 .git
