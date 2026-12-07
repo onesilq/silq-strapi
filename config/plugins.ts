@@ -1,4 +1,10 @@
-export default () => ({
+export default ({ env }) => ({
+  rewind: {
+    enabled: env.bool('REWIND_ENABLED', true),
+    config: {
+      trackApiWrites: true,
+    },
+  },
   upload: {
     config: {
       sizeLimit: 10 * 1024 * 1024, // 10MB in bytes

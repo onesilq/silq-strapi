@@ -49,7 +49,12 @@ async function grantPublicReads(strapi: Core.Strapi) {
 }
 
 export default {
-  register() {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    if (!strapi.plugins.rewind) return;
+
+    const contentTypes = Object.keys(strapi.contentTypes).filter((uid) => uid.startsWith('api::'));
+    strapi.config.set('plugin::rewind.contentTypes', contentTypes);
+  },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     // Strapi cannot see the Silq session, so it cannot decide who may read

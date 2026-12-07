@@ -5,6 +5,7 @@ Strapi CMS for Silq (Codex handbook, product tours, and related content), plus D
 ## Docs
 
 - **[Codex for PMs and designers](docs/README.md)** — how to author handbook content in the admin
+- **[Deploy Rewind to staging](docs/staging-rewind.md)** — manually update the existing deployment after merge
 - **[AGENTS.md](AGENTS.md)** — conventions for AI coding agents working in this repo
 
 ## Purpose (deploy)
