@@ -2,6 +2,8 @@
 
 The Rewind image records history for every application collection and single type, including future types. Strapi users, roles, plugin records and media file bytes sit outside that scope. Capture starts after deployment and covers create, edit, clone, publish, unpublish and discard-draft actions. Super Admins can view, compare and restore snapshots from an admin session. The existing `/mcp` URL, token and write permissions carry over.
 
+Component values, including nested components and dynamic-zone blocks, are captured and restored through the entry that contains them. Component schema definitions live in Git.
+
 ## 1. Identify the running service and take a backup
 
 On the staging host, locate the running Strapi service and note its current image and mounts. From the directory that manages the deployment, use its existing Compose files, service name or container launch command. Set `CONTAINER` to the running container name, then give its exact current image a local rollback tag.
@@ -27,10 +29,10 @@ If Actions cannot publish to ECR, build the same variant on the host from a chec
 ```sh
 git fetch origin main
 IMAGE="silq-strapi:${COMMIT}-rewind"
-git archive "$COMMIT" | docker build --build-arg CODEX_REWIND_ENABLED=true -t "$IMAGE" -
+git archive "$COMMIT" | docker build --build-arg REWIND_ENABLED=true -t "$IMAGE" -
 ```
 
-The Rewind image sets `CODEX_REWIND_ENABLED=true` for the admin build and server. Check the existing service configuration for an override that sets it to `false`.
+The Rewind image sets `REWIND_ENABLED=true` for the admin build and server. Check the existing service configuration for an override that sets it to `false`.
 
 ## 3. Replace the existing service and smoke-test it
 
@@ -41,7 +43,7 @@ docker compose up -d --no-deps --pull never "$SERVICE"
 docker compose logs --tail 100 "$SERVICE"
 ```
 
-If the host runs Strapi directly from a checkout, use Node 22 and run `yarn install --frozen-lockfile`. Set `CODEX_REWIND_ENABLED=true` for `yarn build` and in the existing process manager's environment before restarting Strapi.
+If the host runs Strapi directly from a checkout, use Node 22 and run `yarn install --frozen-lockfile`. Set `REWIND_ENABLED=true` for `yarn build` and in the existing process manager's environment before restarting Strapi.
 
 1. Check `/_health` through the existing URL. It should return HTTP 204. Confirm the expected content and media still load.
 2. Sign in as a Super Admin, open an unpublished test Article and save a title change. Refresh **History** after the save. Compare the two versions and restore the earlier one to the draft. For content types that go live on save, restoring immediately replaces live values.

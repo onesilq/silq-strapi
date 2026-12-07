@@ -23,8 +23,8 @@ RUN apk add --no-cache --virtual .build-deps python3 make g++ && \
 COPY --chown=strapi:nodejs . .
 
 # The admin bundle and server must agree on whether Rewind is enabled.
-ARG CODEX_REWIND_ENABLED=false
-ENV CODEX_REWIND_ENABLED=$CODEX_REWIND_ENABLED
+ARG REWIND_ENABLED=false
+ENV REWIND_ENABLED=$REWIND_ENABLED
 ENV NODE_ENV=production
 RUN yarn build
 

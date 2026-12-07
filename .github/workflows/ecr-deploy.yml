@@ -23,7 +23,7 @@ jobs:
                       image_suffix: "-rewind"
         env:
             IMAGE_TAG: ${{ github.sha }}${{ matrix.image_suffix }}
-            CODEX_REWIND_ENABLED: ${{ matrix.rewind_enabled }}
+            REWIND_ENABLED: ${{ matrix.rewind_enabled }}
 
         steps:
             - name: Checkout code
@@ -32,7 +32,7 @@ jobs:
             - name: Build the image
               run: |
                   docker build \
-                    --build-arg "CODEX_REWIND_ENABLED=$CODEX_REWIND_ENABLED" \
+                    --build-arg "REWIND_ENABLED=$REWIND_ENABLED" \
                     -t "$ECR_REPOSITORY:$IMAGE_TAG" .
 
             - name: Smoke-test the image
@@ -74,7 +74,7 @@ jobs:
                   docker tag "$ECR_REPOSITORY:$IMAGE_TAG" "$IMAGE_URI"
                   docker push "$IMAGE_URI"
 
-                  if [ "$CODEX_REWIND_ENABLED" = false ]; then
+                  if [ "$REWIND_ENABLED" = false ]; then
                     docker tag "$IMAGE_URI" "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
                     docker push "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
                   fi

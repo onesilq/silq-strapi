@@ -66,7 +66,7 @@ Every article, workflow, FAQ, category, and team has an **audience**:
 
 On a Rewind-enabled deployment, Super Admins can open a collection entry or single type in Content Manager and use the **History** panel. Use **What changed** to compare versions and preview a restore before confirming it. For types with Draft & Publish, a restore edits the draft. For types that go live on save, a restore edits live content immediately. [Staging setup](staging-rewind.md)
 
-Rewind captures editor saves and supported REST and MCP writes after it is enabled. Snapshots are asynchronous and store Media Library references. Keep the original assets available and retain private before/after evidence for the Codex experiment. Use `?status=draft` for draft-only REST updates on types with Draft & Publish.
+Rewind captures editor saves and supported REST and MCP writes after it is enabled. Snapshots include component values, dynamic-zone blocks and Media Library references from the entry. Capture is asynchronous. Keep the original assets available and retain private before/after evidence for the Codex experiment. Use `?status=draft` for draft-only REST updates on types with Draft & Publish.
 
 ## Articles
 
