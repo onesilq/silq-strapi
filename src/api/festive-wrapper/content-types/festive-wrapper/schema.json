@@ -4,7 +4,8 @@
   "info": {
     "singularName": "festive-wrapper",
     "pluralName": "festive-wrappers",
-    "displayName": "Festive Wrapper"
+    "displayName": "Festive Wrapper",
+    "description": "Seasonal animations around the app. Audience: internal shows to Silq employees only, client to clients only, all to everyone. Show once: each user sees it once per browser; set a visible duration on its elements, or they loop until dismissed."
   },
   "options": {
     "draftAndPublish": true
@@ -33,6 +34,20 @@
     },
     "audioUrl": {
       "type": "string"
+    },
+    "audience": {
+      "type": "enumeration",
+      "enum": [
+        "internal",
+        "client",
+        "all"
+      ],
+      "default": "all",
+      "required": true
+    },
+    "showOnce": {
+      "type": "boolean",
+      "default": false
     }
   }
 }
