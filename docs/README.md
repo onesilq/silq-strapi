@@ -56,6 +56,26 @@ Every article, workflow, FAQ, category, and team has an **audience**:
 
 **Teams** further filter content. Users pick team chips in the Codex sidebar; entries tagged with those teams stay visible. Leave teams empty if the entry should show for every team filter.
 
+### Tours and festive wrappers
+
+**Tours** and **festive wrappers** have an audience too, but here `client` does **not** include internal users. This lets clients and employees each get their own version.
+
+| Value | Who sees it in the app |
+| --- | --- |
+| `all` | Everyone |
+| `client` | Clients only |
+| `internal` | Silq employees only |
+
+An entry saved before this field existed has no audience and shows to everyone.
+
+Audience decides what the app shows. It does not protect content, so do not put anything confidential in an `internal` entry.
+
+## Festive wrappers
+
+- **Show once** — each user sees the wrapper once in each browser. It counts as seen as soon as its animation appears.
+- **Visible duration** (on each element) — seconds before the animation goes away. Set it on show-once wrappers; without it the animation loops until the user dismisses it.
+- **Valid from / Valid till** — the dates it can show. Both days are included.
+
 ## Categories (sidebar buckets)
 
 - **Ordinal** — lower numbers appear higher in the nav.

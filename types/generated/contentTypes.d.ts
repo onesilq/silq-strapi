@@ -741,6 +741,7 @@ export interface ApiFestiveWrapperFestiveWrapper
   extends Struct.CollectionTypeSchema {
   collectionName: 'festive_wrappers';
   info: {
+    description: 'Seasonal animations around the app. Audience: internal shows to Silq employees only, client to clients only, all to everyone. Show once: each user sees it once per browser; set a visible duration on its elements, or they loop until dismissed.';
     displayName: 'Festive Wrapper';
     pluralName: 'festive-wrappers';
     singularName: 'festive-wrapper';
@@ -749,6 +750,9 @@ export interface ApiFestiveWrapperFestiveWrapper
     draftAndPublish: true;
   };
   attributes: {
+    audience: Schema.Attribute.Enumeration<['internal', 'client', 'all']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'all'>;
     audioUrl: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -764,6 +768,7 @@ export interface ApiFestiveWrapperFestiveWrapper
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    showOnce: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -942,6 +947,7 @@ export interface ApiTourCompletionTourCompletion
 export interface ApiTourTour extends Struct.CollectionTypeSchema {
   collectionName: 'tours';
   info: {
+    description: 'Product tour. Audience: internal shows to Silq employees only, client to clients only, all to everyone.';
     displayName: 'Tour';
     pluralName: 'tours';
     singularName: 'tour';
@@ -950,6 +956,9 @@ export interface ApiTourTour extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    audience: Schema.Attribute.Enumeration<['internal', 'client', 'all']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'all'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

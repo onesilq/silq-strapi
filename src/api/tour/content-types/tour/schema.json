@@ -4,7 +4,8 @@
   "info": {
     "singularName": "tour",
     "pluralName": "tours",
-    "displayName": "Tour"
+    "displayName": "Tour",
+    "description": "Product tour. Audience: internal shows to Silq employees only, client to clients only, all to everyone."
   },
   "options": {
     "draftAndPublish": true
@@ -67,6 +68,16 @@
       "type": "component",
       "component": "tour.launch-trigger",
       "repeatable": false
+    },
+    "audience": {
+      "type": "enumeration",
+      "enum": [
+        "internal",
+        "client",
+        "all"
+      ],
+      "default": "all",
+      "required": true
     }
   }
 }
